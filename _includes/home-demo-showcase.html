@@ -1,0 +1,33 @@
+<div class="home-demo-showcase">
+  <div class="home-demo-showcase__hero">
+    <h2>{{ site.data.demo.title }}</h2>
+    <p>{{ site.data.demo.intro }}</p>
+  </div>
+
+  <div class="home-demo-showcase__highlights">
+    {% for item in site.data.demo.highlights %}
+    <article class="home-demo-showcase__card home-demo-showcase__card--{{ item.modifier }}">
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.text }}</p>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="home-demo-showcase__levels">
+    <h3>{{ site.data.demo.levels_title }}</h3>
+    <div class="home-demo-showcase__chips">
+      {% for level in site.data.demo.levels %}
+      <a class="home-demo-showcase__chip" href="{{ level.url | relative_url }}">{{ level.title }}</a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="home-demo-showcase__included">
+    <h3>{{ site.data.demo.included_title }}</h3>
+    <ul>
+      {% for item in site.data.demo.included %}
+      <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
